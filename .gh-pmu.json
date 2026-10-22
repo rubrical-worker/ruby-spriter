@@ -33,7 +33,11 @@
         "done": "Done",
         "in_progress": "In progress",
         "in_review": "In review",
-        "ready": "Ready"
+        "notes": "Notes",
+        "parking_lot": "Parking Lot",
+        "qa_required": "QA required",
+        "ready": "Ready",
+        "up_next": "Up next"
       }
     }
   },
@@ -71,6 +75,10 @@
             "id": "f75ad846"
           },
           {
+            "name": "Up next",
+            "id": "6f2b49b4"
+          },
+          {
             "name": "Ready",
             "id": "61e4505c"
           },
@@ -83,8 +91,20 @@
             "id": "df73e18b"
           },
           {
+            "name": "QA required",
+            "id": "2a394d25"
+          },
+          {
             "name": "Done",
             "id": "98236657"
+          },
+          {
+            "name": "Parking Lot",
+            "id": "73bc29d4"
+          },
+          {
+            "name": "Notes",
+            "id": "9c83710a"
           }
         ]
       },
