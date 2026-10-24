@@ -18,7 +18,7 @@
     "tdd-refactor-phase",
     "test-writing-patterns"
   ],
-  "frameworkVersion": "0.110.0",
+  "frameworkVersion": "0.111.0",
   "frameworkPath": ".claude/framework",
   "activeDomains": [
     "qa",
