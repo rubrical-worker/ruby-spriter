@@ -8,6 +8,16 @@
 
 Ruby Spriter is a cross-platform Ruby CLI that converts MP4 videos into high-quality PNG spritesheets with advanced GIMP-based image processing — purpose-built for game development workflows, especially Godot Engine.
 
+## Problem Statement
+
+Game developers — particularly those working with Godot — frequently need to turn animation sources (rendered videos, captured sequences) into spritesheets with embedded grid metadata for AnimatedSprite2D. Existing toolchains require stitching together FFmpeg, ImageMagick, and GIMP by hand, with brittle, OS-specific scripts and inconsistent background removal. Ruby Spriter encapsulates that pipeline behind a single cross-platform CLI with sane defaults and high-quality processing options.
+
+## Target Users
+
+- Indie game developers (primary)
+- Technical artists producing 2D sprite animations
+- CI / build pipelines that need scripted sprite generation
+
 ## Current Focus
 
 Stabilization on the v0.7.0.x line: GIMP 3.x enforcement, headless Linux (Xvfb) reliability, and modular documentation. Background-removal robustness (edge/inner sampling, ghost-edge cleanup, smoke detection) is the active quality area.
