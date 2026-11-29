@@ -173,3 +173,6 @@ runa_claude.cmd
 
 # IDPF Framework (managed by Praxis Hub Manager)
 .idpf-update-check.json
+
+# IDPF Framework (managed by Praxis Hub Manager)
+.claude/commands/nonstop-config.md
