@@ -18,7 +18,7 @@
     "tdd-refactor-phase",
     "test-writing-patterns"
   ],
-  "frameworkVersion": "0.124.0",
+  "frameworkVersion": "0.126.0",
   "frameworkPath": ".claude/framework",
   "activeDomains": [
     "qa",
@@ -26,5 +26,19 @@
     "security"
   ],
   "$schema": "framework-config.schema.json",
-  "reviewSweep": "recommend"
+  "reviewSweep": "recommend",
+  "reviewExpansion": {
+    "expansionCap": 20,
+    "resolveCap": 20
+  },
+  "nonstopFixes": {
+    "attempts": 2,
+    "reviewCycles": 2
+  },
+  "reviewAgents": 3,
+  "tmpCleanup": true,
+  "supplyChainRows": {
+    "npmrc": true,
+    "dependabot": true
+  }
 }
