@@ -10,6 +10,7 @@
     "electron-cross-build",
     "electron-development",
     "error-handling-patterns",
+    "mermaid-uml",
     "tdd-failure-recovery",
     "tdd-green-phase",
     "tdd-process",
@@ -18,7 +19,7 @@
     "tdd-refactor-phase",
     "test-writing-patterns"
   ],
-  "frameworkVersion": "0.126.0",
+  "frameworkVersion": "0.127.0",
   "frameworkPath": ".claude/framework",
   "activeDomains": [
     "qa",
