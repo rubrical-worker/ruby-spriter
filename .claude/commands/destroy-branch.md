@@ -48,15 +48,6 @@ Before confirming, check workstream plan:
 ---
 
 <!-- USER-EXTENSION-START: pre-destroy -->
-### Workstream Detection (Pre-Destroy)
-Before confirming destruction, check workstream plan:
-1. **Read from disk:** `loadWorkstreamsMetadata('.workstreams.json')` from `plan-workstreams.js`. Not found → skip.
-2. **Check:** `preDestroyWorkstreamCheck(metadata, branchName)`. `isWorkstream: false` → skip.
-3. **Show expanded confirmation:**
-   - `orphanWarning`: epics losing workstream assignment
-   - `assignedEpics`: list with titles
-   - `activeSiblings`: other active streams
-4. **Proceed to standard confirmation** (Phase 1) — informational, non-blocking
 <!-- USER-EXTENSION-END: pre-destroy -->
 
 ## Phase 1: Confirmation
@@ -142,16 +133,6 @@ git branch -D "$BRANCH"
 `-D` (force) — user confirmed abandoning unmerged work.
 
 <!-- USER-EXTENSION-START: post-destroy -->
-### Workstream Metadata Update (Post-Destroy)
-After deletion, update workstream metadata if applicable:
-1. **Read from disk:** `loadWorkstreamsMetadata('.workstreams.json')`. Not found → skip.
-2. **Update:** `postDestroyWorkstreamUpdate(metadata, branchName)` — writes `updatedMetadata` back (status `"destroyed"`)
-3. **Commit:** `git add .workstreams.json && git commit -m "Update workstream metadata: $BRANCH destroyed"`
-4. **Epic reassignment:** If `orphanedEpics` non-empty, present `reassignmentOptions`:
-   - Each option shows a sibling branch and its epics
-   - User selects target or "leave unassigned"
-   - Target selected: `gh pmu move [epic#] --branch [target]` per epic
-5. **All destroyed:** No active streams remain → "No active workstreams remain. Consider removing `.workstreams.json`."
 <!-- USER-EXTENSION-END: post-destroy -->
 
 ### Workstream Metadata Update (Post-Destroy)
