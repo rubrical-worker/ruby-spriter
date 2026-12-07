@@ -52,3 +52,11 @@ bin/ruby_spriter
 - Metadata survives every operation (re-embedded after GIMP and ImageMagick stages)
 - Temp dirs created via `Dir.mktmpdir`, cleaned unless `--debug` or `--keep-temp`
 - All paths quoted via `PathHelper.quote_path`
+
+## Inventory Notes
+
+Explanatory notes copied from the `CHARTER.md` tables by the in-place repair, keyed by entity or layer name.
+
+### Key Entities
+
+- **External tool integrations** — Count: 4; Location: FFmpeg, ImageMagick, GIMP, Xvfb

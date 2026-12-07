@@ -1,13 +1,13 @@
 ---
-version: "v0.90.0"
-description: Create a branch with tracker issue (project)
-argument-hint: "<branch-name> (e.g., release/v0.16.0, my-feature, bugfix-123)"
+version: "v0.127.0"
+description: Create a branch with a tracker issue, using the IDPF framework.
+argument-hint: "<branch-name> (e.g., release/v0.16.0, my-feature, bugfix-123) [--help]"
 copyright: "Rubrical Works (c) 2026"
 ---
 <!-- EXTENSIBLE -->
 # /create-branch
 Create a new branch and associated tracker issue for any branch type.
-**Extension Points:** `.claude/metadata/extension-points.json` or `/extensions list --command create-branch`
+**Extension Points:** `.claude/metadata/extension-points.json` or `/extensions --list --command create-branch`
 ---
 ## Prerequisites
 - `gh pmu` extension installed
@@ -17,6 +17,11 @@ Create a new branch and associated tracker issue for any branch type.
 | Argument | Description |
 |----------|-------------|
 | `$1` | Branch name (valid git name) |
+| `--assignee <value>` | GitHub login for the tracker issue. Omitted → `@me`. |
+| `--help` | Open this command's docs page. Takes precedence over every other argument and performs no action. |
+
+**`--help` takes precedence over every other argument and performs no action:** run `node .claude/scripts/shared/command-help.js create-branch`, report its output, and STOP.
+
 ---
 ## Execution Guidance
 Use 2-3 coarse tasks: "Validate and create", "Configure", "Report and commit". Validate inline. Chain independent commands with `&&` or parallel where noted.
@@ -34,12 +39,13 @@ git status --porcelain
 2. Save output for Step 4
 3. Continue (do NOT block)
 
-<!-- USER-EXTENSION-START: pre-create -->
-### Verify Config File Clean
+#### Verify Config File Clean
 ```bash
 git status --porcelain .gh-pmu.json
 ```
 **If modified, STOP and restore.**
+
+<!-- USER-EXTENSION-START: pre-create -->
 <!-- USER-EXTENSION-END: pre-create -->
 
 ### Step 2: Create Branch and Populate Tracker
@@ -66,10 +72,10 @@ Tracker issue for branch `$BRANCH`.
 Issues assigned to this branch appear as sub-issues below.
 ```
 ```bash
-gh pmu edit [TRACKER_NUMBER] -F .tmp-body.md && rm .tmp-body.md
+gh pmu edit [TRACKER_NUMBER] -F .tmp-[TRACKER_NUMBER].md && rm .tmp-[TRACKER_NUMBER].md
 ```
 ### Step 3: Configure Branch (parallelizable)
-Switch, push, set labels, auto-assign — independent after creation.
+Switch, push, set labels, assign tracker to branch and to a person — independent after creation.
 ```bash
 git checkout "$BRANCH" && git push -u origin "$BRANCH"
 ```
@@ -80,6 +86,12 @@ node .claude/scripts/shared/lib/active-label.js ensure [TRACKER_NUMBER]
 ```bash
 gh pmu move [TRACKER_NUMBER] --branch "$BRANCH" && gh issue edit [TRACKER_NUMBER] --add-label assigned
 ```
+```bash
+gh issue edit [TRACKER_NUMBER] --add-assignee {assignee}
+```
+**Assignee:** substitute `{assignee}` from the helper: `node .claude/scripts/shared/lib/gh-pmu-config.js --assignee <login>` when the user supplied a login, else `node .claude/scripts/shared/lib/gh-pmu-config.js --assignee` (bare flag, no value). NEVER run the helper with no arguments — it exits 1 with a usage message. Returns the login, or `@me` for the bare flag — the branch creator by construction; it reads no config file. Never hardcode a login, never drop the flag: an omitted assignee silently leaves the tracker unassigned. An unresolvable login exits non-zero — report the error rather than retrying without the flag.
+
+**Why `--add-assignee` (#2658):** `gh pmu branch start` exposes only `--name` and `gh pmu edit` exposes no assignee flag (gh-pmu 1.5.3), so an already-created tracker can only be assigned via raw `gh issue edit`. The user-facing argument stays `--assignee <value>`, matching `/bug` and `/enhancement`.
 
 <!-- USER-EXTENSION-START: post-create -->
 <!-- USER-EXTENSION-END: post-create -->
@@ -90,6 +102,7 @@ Branch created.
 
 Branch: $BRANCH
 Tracker: #[tracker-issue-number]
+Assignee: [resolved-assignee]
 ```
 **If uncommitted changes in Step 1:** Report carried-over files from saved output.
 
